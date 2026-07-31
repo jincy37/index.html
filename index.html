@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Friendship Day🫂💎❤️‍🩹</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#021b3a,#0a3d62,#1e90ff);
+color:white;
+overflow-x:hidden;
+}
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:30px;
+text-align:center;
+}
+
+h1{
+font-size:3rem;
+margin-bottom:20px;
+}
+
+.btn{
+padding:14px 30px;
+border:none;
+border-radius:50px;
+background:#4da6ff;
+color:white;
+font-size:18px;
+cursor:pointer;
+margin-top:20px;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+.memories{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+margin-top:20px;
+}
+
+.card{
+background:rgba(255,255,255,.1);
+backdrop-filter:blur(10px);
+padding:15px;
+border-radius:15px;
+width:250px;
+}
+
+.card img{
+width:100%;
+height:300px;
+object-fit:cover;
+border-radius:10px;
+}
+
+#typing{
+max-width:800px;
+line-height:1.8;
+font-size:20px;
+white-space:pre-wrap;
+}
+
+.hidden{
+display:none;
+}
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-120vh);opacity:0;}
+}
+
+#finalMessage{
+font-size:22px;
+line-height:1.8;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="song.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<section id="welcome">
+<h1> Happy Friendship Day🫶🏻💎</h1>
+
+<p style="max-width:700px;font-size:20px;">
+This website is dedicated to someone very special...
+Someone who made life brighter with friendship, laughter and memories. ✨
+</p>
+
+<button class="btn" onclick="startJourney()">
+Start Journey💌
+</button>
+</section>
+
+<section id="memories">
+
+<h1>📸 Our Beautiful Memories 📸</h1>
+
+<div class="memories">
+
+<div class="card">
+<img src="Photo1.jpg.jpg">
+<h3>Memory 1 💙</h3>
+</div>
+
+<div class="card">
+<img src="Photo2.jpg.jpg">
+<h3>Memory 2 ✨</h3>
+</div>
+
+<div class="card">
+<img src="Photo3.jpg.jpg">
+<h3>Memory 3 💕</h3>
+</div>
+
+<div class="card">
+<img src="Photo4.jpg.jpg">
+<h3>Memory 4 😊</h3>
+</div>
+
+<div class="card">
+<img src="Photo5.jpg.jpg">
+<h3>Memory 5 💙</h3>
+</div>
+
+<div class="card">
+<img src="Photo6.jpg.jpg">
+<h3>Memory 6 🌸</h3>
+</div>
+
+<div class="card">
+<img src="Photo7.jpg.jpg">
+<h3>Memory 7 ✨</h3>
+</div>
+
+<div class="card">
+<img src="Photo8.jpg.jpg">
+<h3>Memory 8 💖</h3>
+</div>
+
+<div class="card">
+<img src="Photo9.jpg.jpg">
+<h3>Memory 9 💙</h3>
+</div>
+
+</div>
+
+<button class="btn" onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">
+Next 💌
+</button>
+
+</section>
+
+<section id="letter">
+
+<h1>💌 A Letter For You 💌</h1>
+
+<div id="typing"></div>
+
+<button class="btn" onclick="document.getElementById('surprise').scrollIntoView({behavior:'smooth'})">
+Continue 💙
+</button>
+
+</section>
+
+<section id="surprise">
+
+<h1>🎁 One Last Surprise 🎁</h1>
+
+<button class="btn" onclick="showQuestion()">
+Open Surprise 💙
+</button>
+
+<div id="question" class="hidden">
+
+<h2 style="margin-top:30px;">
+Will you stay as my bestie forever? 🥺💙
+</h2>
+
+<button class="btn" onclick="yesClicked()">
+Yes 💙
+</button>
+
+<button class="btn" id="noBtn" onmouseover="moveButton()">
+No 😜
+</button>
+
+<div id="finalMessage"></div>
+
+</div>
+
+</section>
+
+<script>
+
+function startJourney(){
+document.getElementById("bgMusic").play();
+document.getElementById("memories")
+.scrollIntoView({behavior:'smooth'});
+}
+
+const text = `
+Dear Bestie💎,
+
+Life-la neraya per vandhu pogalam...
+
+Aana sila per mattum namma life-la permanent memories-a irupanga🫂.
+
+Enaku andha special person nee than.💙
+
+Namma siricha moments,
+Pesina nerangal,
+Selfies,
+Fun,
+Support...
+
+Ellame enaku romba precious. ✨
+
+Happy-a irundhalum,
+Sad-a irundhalum,
+Nee oru nalla friend-ah irundha.
+
+Thank you for every memory🥹.
+
+Thank you for every smile❤️‍🩹.
+
+Thank you for being my best friend.🫶🏻💙
+
+Happy Friendship Day 💙✨💌
+`;
+
+let i=0;
+
+function typeWriter(){
+if(i<text.length){
+document.getElementById("typing").innerHTML += text.charAt(i);
+i++;
+setTimeout(typeWriter,40);
+}
+}
+
+typeWriter();
+
+function showQuestion(){
+document.getElementById("question")
+.classList.remove("hidden");
+}
+
+function moveButton(){
+
+let btn=document.getElementById("noBtn");
+
+btn.style.position="absolute";
+btn.style.left=Math.random()*80+"%";
+btn.style.top=Math.random()*80+"%";
+}
+
+function yesClicked(){
+
+document.getElementById("finalMessage").innerHTML=`
+
+🫶🏻💌
+
+You are one of the best gifts that life gave me.
+
+No matter where life takes us,
+
+our friendship will always remain special.
+
+Thank you for every memory,
+every smile,
+every laugh.
+
+Happy Friendship Day Bestie😩🫶🏻💎
+
+Forever Friends ?💌🫀♾️
+`;
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="💙";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*20+15)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
